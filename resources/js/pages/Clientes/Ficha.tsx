@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Abonos from '@/components/Abonos';
+import Copiar from '@/components/Copiar';
 import EstadoCliente from '@/components/EstadoCliente';
 import EstadoFactura from '@/components/EstadoFactura';
 import Marco from '@/components/Marco';
@@ -22,7 +23,7 @@ export default function Ficha({ cliente: c, recordatorio, facturas, abonos }: Pr
         <Marco titulo={c.nombre}>
             <Titulo
                 volver={{ a: '/clientes', texto: 'Clientes' }}
-                detalle={[documento(c.documento), c.ciudad, c.telefono, `plazo de ${dias(c.plazo_dias)}`].filter(Boolean).join(' · ')}
+                detalle={<><Copiar que="el documento">{documento(c.documento)}</Copiar>{c.ciudad && ` · ${c.ciudad}`}{c.telefono && <> · <Copiar que="el teléfono">{c.telefono}</Copiar></>}{` · plazo de ${dias(c.plazo_dias)}`}</>}
                 acciones={
                     <>
                         {usuario.admin && <Enlace estilo="secundario" icono="editar" href={`/clientes/${c.id}/editar`}>Editar</Enlace>}

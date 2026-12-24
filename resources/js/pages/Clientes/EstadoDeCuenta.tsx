@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import Abonos from '@/components/Abonos';
+import Copiar from '@/components/Copiar';
 import { enlace, Muestra } from '@/components/Edades';
 import Emisor from '@/components/Emisor';
 import Imprimir from '@/components/Imprimir';
@@ -27,7 +28,7 @@ export default function EstadoDeCuenta({ corte, empresa, cliente: c, total, venc
         <Marco titulo={`Estado de cuenta de ${c.nombre}`}>
             <Titulo
                 volver={{ a: `/clientes/${c.id}`, texto: c.nombre }}
-                detalle={[c.nombre, documento(c.documento), `corte al ${fecha(corte)}`].join(' · ')}
+                detalle={<>{c.nombre} · <Copiar que="el documento">{documento(c.documento)}</Copiar> · corte al {fecha(corte)}</>}
                 acciones={
                     <>
                         <EnlaceExterno estilo="secundario" icono="descargar" href={`${url}/excel`} target="_self">Excel</EnlaceExterno>

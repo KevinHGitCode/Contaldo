@@ -33,11 +33,10 @@ const H3 = 'text-[26px] font-semibold tracking-[-0.03em]';
 const TARJETA = 'aparece flex flex-col gap-7 rounded-tarjeta p-7 md:p-8';
 
 /** Objeto de escritorio, solo adorno: no cabe en pantallas angostas. */
-function Objeto({ de, ancho, alto, sombra = true, className, children }: { de: string; ancho: number; alto: number; sombra?: boolean; className: string; children?: ReactNode }) {
+function Objeto({ de, ancho, alto, sombra = true, className }: { de: string; ancho: number; alto: number; sombra?: boolean; className: string }) {
     return (
         <div aria-hidden className={`pointer-events-none absolute hidden min-[1180px]:block ${sombra ? 'drop-shadow-[10px_16px_14px_rgb(20_28_45/.26)]' : ''} ${className}`}>
             <img src={`/img/${de}.webp`} alt="" width={ancho} height={alto} className="block h-auto w-full" />
-            {children}
         </div>
     );
 }
@@ -71,9 +70,7 @@ export default function Portada({ demo }: { demo: boolean }) {
                     <Objeto de="clip" ancho={174} alto={571} sombra={false} className="top-2 left-[4vw] w-[58px] rotate-[28deg]" />
                     <Objeto de="teclado" ancho={1000} alto={441} className="top-[300px] -left-[190px] w-[440px] rotate-[14deg]" />
                     <Objeto de="portatil" ancho={900} alto={1226} className="-top-4 left-[max(50%+460px,100%-220px)] w-[370px] -rotate-[16deg]" />
-                    <Objeto de="calculadora" ancho={500} alto={769} className="top-[590px] left-[max(50%+475px,99%-196px)] w-[196px] rotate-[11deg]">
-                        <span className="absolute top-[15%] right-[17%] font-mono text-[22px] tracking-tight text-[#1d261c]">650.000</span>
-                    </Objeto>
+                    <Objeto de="calculadora" ancho={500} alto={769} className="top-[590px] left-[max(50%+475px,99%-196px)] w-[196px] rotate-[11deg]" />
 
                     <div className="relative mx-auto max-w-[780px] text-center">
                         <h1 className="text-[44px] leading-[1.04] font-semibold tracking-[-0.045em] text-balance md:text-[76px]">Quién te debe, cuánto y desde cuándo</h1>

@@ -1,6 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
 import BarraFiltros, { simple } from '@/components/BarraFiltros';
-import Copiar from '@/components/Copiar';
 import EstadoCliente from '@/components/EstadoCliente';
 import Marco from '@/components/Marco';
 import { Enlace, Lista, Tabla, Titulo } from '@/components/ui';
@@ -40,7 +39,7 @@ export default function Index({ clientes }: { clientes: Cliente[] }) {
                         filas={visibles}
                         clave={(c) => c.id}
                         columnas={[
-                            { titulo: 'Cliente', celda: (c) => (<><Link href={`/clientes/${c.id}`} className="underline decoration-campo underline-offset-4 hover:decoration-tinta">{c.nombre}</Link><span className="block text-sm font-normal text-suave"><Copiar que="el documento">{documento(c.documento)}</Copiar></span></>) },
+                            { titulo: 'Cliente', celda: (c) => (<><Link href={`/clientes/${c.id}`} className="underline decoration-campo underline-offset-4 hover:decoration-tinta">{c.nombre}</Link><span className="block text-sm font-normal text-suave">{documento(c.documento)}</span></>) },
                             { titulo: 'Ciudad', celda: (c) => c.ciudad },
                             { titulo: 'Cupo', derecha: true, celda: (c) => pesos(c.cupo) },
                             { titulo: 'Saldo', derecha: true, celda: (c) => <strong className="font-medium">{pesos(c.saldo)}</strong> },

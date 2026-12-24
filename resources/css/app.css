@@ -104,3 +104,8 @@
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Aviso breve sobre el cursor (Telefono). */
+.aviso { transform: translate(-50%, -100%); animation: aviso 1s ease-out both; }
+@keyframes aviso { 0% { opacity: 0; translate: 0 6px; } 12%, 75% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .aviso { animation: none; } }

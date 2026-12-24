@@ -1,11 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Abonos from '@/components/Abonos';
-import Copiar from '@/components/Copiar';
 import EstadoCliente from '@/components/EstadoCliente';
 import EstadoFactura from '@/components/EstadoFactura';
 import Marco from '@/components/Marco';
 import Recordatorio from '@/components/Recordatorio';
+import Telefono from '@/components/Telefono';
 import { Boton, Cifra, Enlace, Lista, Seccion, Tabla, Titulo } from '@/components/ui';
 import { dias, documento, fecha, pesos } from '@/lib/formato';
 import type { Abono, Cliente, Compartido, Factura } from '@/lib/tipos';
@@ -23,7 +23,7 @@ export default function Ficha({ cliente: c, recordatorio, facturas, abonos }: Pr
         <Marco titulo={c.nombre}>
             <Titulo
                 volver={{ a: '/clientes', texto: 'Clientes' }}
-                detalle={<><Copiar que="el documento">{documento(c.documento)}</Copiar>{c.ciudad && ` · ${c.ciudad}`}{c.telefono && <> · <Copiar que="el teléfono">{c.telefono}</Copiar></>}{` · plazo de ${dias(c.plazo_dias)}`}</>}
+                detalle={<>{documento(c.documento)}{c.ciudad && ` · ${c.ciudad}`}{c.telefono && <> · <Telefono>{c.telefono}</Telefono></>}{` · plazo de ${dias(c.plazo_dias)}`}</>}
                 acciones={
                     <>
                         {usuario.admin && <Enlace estilo="secundario" icono="editar" href={`/clientes/${c.id}/editar`}>Editar</Enlace>}

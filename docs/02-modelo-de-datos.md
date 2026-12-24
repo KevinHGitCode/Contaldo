@@ -55,6 +55,7 @@ erDiagram
         date fecha_vencimiento
         bigint total "pesos"
         json emisor "empresa al emitir"
+        json receptor "cliente al emitir"
         datetime anulada_en "vacio si vigente"
         bigint anulada_por FK
         string motivo_anulacion
@@ -63,7 +64,9 @@ erDiagram
         bigint id PK
         bigint factura_id FK
         bigint producto_id FK
+        string codigo "al emitir"
         string descripcion "nombre al emitir"
+        string unidad "al emitir"
         bigint precio_unitario "precio al emitir"
         int cantidad
     }

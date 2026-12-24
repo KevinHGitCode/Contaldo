@@ -79,7 +79,7 @@ Página de presentación (landing), inicio de sesión con dos roles, clientes co
 
 - **RN-07** Una factura tiene un cliente, al menos una línea, fecha de emisión (siempre la de hoy), fecha de vencimiento (igual o posterior a la emisión) y un consecutivo que no se reutiliza.
 - **RN-08** El vencimiento se propone como emisión más el plazo del cliente, y se puede cambiar antes de emitir.
-- **RN-09** Cada línea guarda el nombre y el precio del producto al momento de emitir. Cambiar el producto no altera facturas anteriores.
+- **RN-09** Cada línea guarda el código, el nombre, la unidad y el precio del producto al momento de emitir. Cambiar el producto no altera facturas anteriores.
 - **RN-10** Una factura emitida no se edita. Si está mal, se anula y se hace otra.
 - **RN-11** Estados de pago: **Pendiente** (sin abonos vigentes), **Parcial**, **Pagada** (saldo 0) y **Anulada**. El estado **Vencida** no se guarda: se calcula con la fecha de hoy sobre las pendientes y parciales.
 
@@ -112,7 +112,7 @@ Página de presentación (landing), inicio de sesión con dos roles, clientes co
 
 - **RN-20** Factura, comprobante de abono y estado de cuenta llevan la leyenda **"sin validez fiscal"**.
 - **RN-21** El enlace de WhatsApp apunta siempre a un número de prueba configurable, nunca al teléfono del cliente. El sistema prepara el mensaje; el envío lo hace la persona.
-- **RN-23** Cada factura guarda los datos de la empresa al momento de emitir. Cambiarlos no altera facturas anteriores, y el comprobante de abono usa los de su factura. El recordatorio y el estado de cuenta usan los actuales.
+- **RN-23** Cada factura guarda los datos de la empresa y del cliente al momento de emitir. Cambiarlos no altera facturas anteriores, y el comprobante de abono usa los de su factura. El recordatorio y el estado de cuenta usan los actuales.
 
 ### Usuarios
 

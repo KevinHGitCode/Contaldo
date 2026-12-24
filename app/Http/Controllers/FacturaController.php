@@ -99,7 +99,7 @@ class FacturaController extends Controller
 
     public function pdf(int $factura): Documento
     {
-        $factura = Factura::query()->conSaldo()->with(['cliente', 'user', 'lineas.producto'])->findOrFail($factura);
+        $factura = Factura::query()->conSaldo()->with(['user', 'lineas'])->findOrFail($factura);
 
         return Pdf::abrir('pdf.factura', [
             'f' => $factura,

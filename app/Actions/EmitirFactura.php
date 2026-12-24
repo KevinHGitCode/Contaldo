@@ -48,10 +48,12 @@ class EmitirFactura
                 'total' => $total,
             ]);
 
-            // Copia nombre y precio para que un cambio futuro del producto no altere esta factura (RN-09).
+            // Copia los datos del producto para que un cambio futuro del producto no altere esta factura (RN-09).
             $factura->lineas()->createMany(array_map(fn (array $l): array => [
                 'producto_id' => $l['producto_id'],
+                'codigo' => $productos[$l['producto_id']]->codigo,
                 'descripcion' => $productos[$l['producto_id']]->nombre,
+                'unidad' => $productos[$l['producto_id']]->unidad,
                 'precio_unitario' => $productos[$l['producto_id']]->precio,
                 'cantidad' => $l['cantidad'],
             ], $datos['lineas']));

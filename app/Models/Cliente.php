@@ -18,6 +18,9 @@ class Cliente extends Model
     /** @use HasFactory<ClienteFactory> */
     use HasFactory;
 
+    /** Lo que se copia en cada factura. */
+    public const DATOS = ['nombre', 'documento', 'telefono', 'ciudad'];
+
     protected $fillable = ['documento', 'nombre', 'telefono', 'ciudad', 'cupo', 'plazo_dias', 'activo'];
 
     protected function casts(): array

@@ -59,7 +59,7 @@ class DocumentosTest extends TestCase
     {
         $factura = $this->factura('2026-10-10', 800_000, [[150_000, false]]);
         $producto = Producto::create(['codigo' => 'ARR-500', 'nombre' => 'Arroz', 'unidad' => 'Bolsa', 'precio' => 8_000]);
-        $factura->lineas()->create(['producto_id' => $producto->id, 'descripcion' => 'Arroz', 'precio_unitario' => 8_000, 'cantidad' => 100]);
+        $factura->lineas()->create(['producto_id' => $producto->id, 'codigo' => 'ARR-500', 'descripcion' => 'Arroz', 'unidad' => 'Bolsa', 'precio_unitario' => 8_000, 'cantidad' => 100]);
 
         $ver = fn () => view('pdf.factura', ['f' => Factura::query()->conSaldo()->findOrFail($factura->id), 'plazo' => 39])->render();
         $this->assertStringContainsString('$ 650.000', $ver());
@@ -76,6 +76,24 @@ class DocumentosTest extends TestCase
         $this->assertStringNotContainsString('Abonos al', $ver());
         $this->get("/facturas/{$factura->id}/pdf")->assertOk();
         $this->get('/facturas/999999/pdf')->assertNotFound();
+    }
+
+    public function test_la_factura_se_reimprime_con_los_datos_del_dia_en_que_se_emitio(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $cliente = Cliente::factory()->create(['nombre' => 'Tienda Vieja', 'documento' => '32555418', 'ciudad' => 'Bello', 'telefono' => '300 555 0101', 'cupo' => 100_000]);
+        $producto = Producto::create(['codigo' => 'VIEJO-1', 'nombre' => 'Arroz', 'unidad' => 'Bolsa', 'precio' => 1_000]);
+        $this->post('/facturas', [
+            'cliente_id' => $cliente->id, 'fecha_vencimiento' => '2026-12-30', 'lineas' => [['producto_id' => $producto->id, 'cantidad' => 2]],
+        ])->assertSessionHasNoErrors();
+
+        $cliente->update(['nombre' => 'Tienda Nueva', 'documento' => '71555302', 'ciudad' => 'Itagüí', 'telefono' => null]);
+        $producto->update(['codigo' => 'NUEVO-1', 'unidad' => 'Caja']);
+
+        $documento = view('pdf.factura', ['f' => Factura::query()->conSaldo()->latest('id')->firstOrFail(), 'plazo' => 7])->render();
+        foreach (['Tienda Vieja', '32.555.418', 'Bello - 300 555 0101', 'VIEJO-1', 'Bolsa'] as $dato) {
+            $this->assertStringContainsString($dato, $documento);
+        }
     }
 
     public function test_el_estado_de_cuenta_dice_lo_mismo_en_pantalla_y_en_excel(): void

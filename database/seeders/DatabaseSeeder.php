@@ -90,7 +90,9 @@ class DatabaseSeeder extends Seeder
             foreach (['GAL-SUR' => $galletas, 'PAS-250' => intdiv($total - $galletas * 10_000, 2_500)] as $codigo => $cantidad) {
                 $factura->lineas()->create([
                     'producto_id' => $productos[$codigo]->id,
+                    'codigo' => $codigo,
                     'descripcion' => $productos[$codigo]->nombre,
+                    'unidad' => $productos[$codigo]->unidad,
                     'precio_unitario' => $productos[$codigo]->precio,
                     'cantidad' => $cantidad,
                 ]);

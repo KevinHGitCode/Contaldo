@@ -20,13 +20,13 @@
 
 <table class="datos">
     <tr>
-        <td colspan="2"><p class="rotulo">Señor(es)</p><strong>{{ $f->cliente->nombre }}</strong></td>
+        <td colspan="2"><p class="rotulo">Señor(es)</p><strong>{{ $f->receptor['nombre'] }}</strong></td>
         <td style="width: 25%"><p class="rotulo">Fecha de emisión</p>{{ $f->fecha_emision->format('d/m/Y') }}</td>
         <td style="width: 25%"><p class="rotulo">Fecha de vencimiento</p><strong>{{ $f->fecha_vencimiento->format('d/m/Y') }}</strong></td>
     </tr>
     <tr>
-        <td style="width: 25%"><p class="rotulo">NIT o C.C.</p>{{ Formato::documento($f->cliente->documento) }}</td>
-        <td style="width: 25%"><p class="rotulo">Ciudad y teléfono</p>{{ implode(' - ', array_filter([$f->cliente->ciudad, $f->cliente->telefono])) ?: 'Sin registrar' }}</td>
+        <td style="width: 25%"><p class="rotulo">NIT o C.C.</p>{{ Formato::documento($f->receptor['documento']) }}</td>
+        <td style="width: 25%"><p class="rotulo">Ciudad y teléfono</p>{{ implode(' - ', array_filter([$f->receptor['ciudad'], $f->receptor['telefono']])) ?: 'Sin registrar' }}</td>
         <td><p class="rotulo">Forma de pago</p>{{ $plazo ? "Crédito a {$plazo} ".($plazo === 1 ? 'día' : 'días') : 'Crédito, vence el mismo día' }}</td>
         <td><p class="rotulo">Emitida por</p>{{ $f->user->name }}</td>
     </tr>
@@ -39,9 +39,9 @@
     <tbody>
         @foreach ($f->lineas as $l)
         <tr>
-            <td>{{ $l->producto->codigo }}</td>
+            <td>{{ $l->codigo }}</td>
             <td>{{ $l->descripcion }}</td>
-            <td>{{ $l->producto->unidad }}</td>
+            <td>{{ $l->unidad }}</td>
             <td class="der">{{ number_format($l->cantidad, 0, ',', '.') }}</td>
             <td class="der">{{ Formato::pesos($l->precio_unitario) }}</td>
             <td class="der">{{ Formato::pesos($l->precio_unitario * $l->cantidad) }}</td>

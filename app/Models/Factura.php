@@ -16,17 +16,20 @@ class Factura extends Model
 
     protected $guarded = [];
 
-    /** Copia los datos de la empresa al emitir, para que un cambio futuro no altere esta factura (RN-23). */
+    /** Copia los datos de la empresa y del cliente al emitir, para que un cambio futuro no altere esta factura (RN-23). */
     protected static function booted(): void
     {
-        static::creating(fn (Factura $factura) => $factura->emisor ??= Empresa::actual()->datos());
+        static::creating(function (Factura $factura) {
+            $factura->emisor ??= Empresa::actual()->datos();
+            $factura->receptor ??= $factura->cliente->only(Cliente::DATOS);
+        });
     }
 
     protected function casts(): array
     {
         return [
             'fecha_emision' => 'date', 'fecha_vencimiento' => 'date', 'anulada_en' => 'datetime',
-            'total' => 'integer', 'saldo' => 'integer', 'emisor' => 'array',
+            'total' => 'integer', 'saldo' => 'integer', 'emisor' => 'array', 'receptor' => 'array',
         ];
     }
 

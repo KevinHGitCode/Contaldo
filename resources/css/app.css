@@ -8,8 +8,11 @@
     --err: #a61b29; --errf: #fbe9ea; --avi: #7a4300; --avif: #fdf1d8;
 }
 
+/* La portada es siempre clara: los objetos son fotos sobre fondo claro. */
+:root:has(.solo-claro) { color-scheme: light; }
+
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not(:has(.solo-claro)) {
         --bg: #141414; --sup: #181818; --ink: #f2f2f2; --sec: #a3a3a3; --lin: #303030; --cam: #6b6b6b;
         --btn: #ffffff; --btnt: #141414; --act: #10283b; --acto: #8fcdf7;
         --err: #ff9aa2; --errf: #3a1a20; --avi: #ffd48a; --avif: #35290f;
@@ -69,3 +72,22 @@
         .selector option[value=''] { display: none; }
     }
 }
+
+/* Portada: hoja del cuaderno y movimiento atado al scroll. Sin soporte, o si la persona pide menos movimiento, todo se ve quieto. */
+@layer components {
+    .hoja {
+        border-radius: 6px 14px 14px 6px; color: #27418c;
+        font-family: 'Caveat', cursive; font-weight: 600; line-height: 38px;
+        background: linear-gradient(90deg, transparent 46px, #f0a7a7 46px 48px, transparent 48px), repeating-linear-gradient(#fffdf3 0 37px, #c9dced 37px 38px);
+    }
+
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .aparece { animation: aparece linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+            .gira { animation: gira linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+        }
+    }
+}
+
+@keyframes aparece { from { opacity: 0; translate: 0 28px; } }
+@keyframes gira { from { transform: perspective(1400px) rotateX(26deg) scale(.92); } to { transform: perspective(1400px) rotateX(0) scale(1); } }

@@ -4,13 +4,17 @@ import { ROLES, type Compartido } from '@/lib/tipos';
 
 const OPCION = 'flex min-h-11 w-full items-center gap-2.5 rounded-campo px-3 font-medium hover:bg-linea';
 
+// Solo las dos cuentas de la demo traen foto; las demás usan sus iniciales.
+const FOTOS: Record<string, string> = { 'laura@contaldo.test': '/img/perfil-laura.webp', 'andres@contaldo.test': '/img/perfil-andres.webp' };
+
 /** Botón con las iniciales y su menú. El navegador lo cierra con Escape o al tocar afuera (popover). */
 export default function Cuenta({ enCelular = false, colapsado = false }: { enCelular?: boolean; colapsado?: boolean }) {
     const { usuario } = usePage<Compartido>().props;
     const id = enCelular ? 'cuenta-celular' : 'cuenta';
     const rol = ROLES[usuario.admin ? 'admin' : 'cobrador'];
     const iniciales = usuario.nombre.split(' ').slice(0, 2).map((p) => p[0]).join('');
-    const avatar = <span aria-hidden className="grid size-9 flex-none place-items-center rounded-full bg-activo text-[13px] font-semibold text-activo-texto">{iniciales}</span>;
+    const foto = FOTOS[usuario.correo];
+    const avatar = foto ? <img src={foto} alt="" width={36} height={36} className="size-9 flex-none rounded-full" /> : <span aria-hidden className="grid size-9 flex-none place-items-center rounded-full bg-activo text-[13px] font-semibold text-activo-texto">{iniciales}</span>;
 
     return (
         <>

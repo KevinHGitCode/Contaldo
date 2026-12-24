@@ -22,3 +22,5 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Originales de las imágenes: la aplicación usa las de public/img
+/imagenes

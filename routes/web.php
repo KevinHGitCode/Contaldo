@@ -12,8 +12,9 @@ use App\Http\Controllers\UsuarioController;
 use App\Http\Middleware\CuentaActiva;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-Route::redirect('/', '/inicio'); // La página de presentación (RF-16) ocupará esta dirección.
+Route::get('/', fn () => Inertia::render('Portada', ['demo' => config('app.demo')]));
 
 Route::middleware('guest')->group(function () {
     Route::get('/ingreso', [SesionController::class, 'create'])->name('login');

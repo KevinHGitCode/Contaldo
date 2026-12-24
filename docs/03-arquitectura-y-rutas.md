@@ -47,7 +47,7 @@ Navegador → ruta → permiso → validación → controlador → modelo → My
 | `GET /usuarios`, `POST /usuarios` | ✅ | ❌ | RF-18 | Hecho |
 | `PUT /usuarios/{id}`, `PUT /usuarios/{id}/estado` | ✅ | ❌ | RF-18 | Hecho |
 | `GET /clientes/{id}/estado-de-cuenta` (pantalla, PDF y Excel) | ✅ | ✅ | 9 | Pendiente |
-| `GET /` (presentación) | Pública | Pública | RF-16 | Pendiente |
+| `GET /` (presentación) | Pública | Pública | RF-16 | Hecho |
 
 La única ruta `DELETE` es la de productos, y rechaza los que ya se facturaron (RN-19). `GET /inicio` lleva a cada rol a su pantalla inicial.
 

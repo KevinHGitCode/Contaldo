@@ -3,6 +3,8 @@ import { useEffect, type ComponentProps, type ReactNode } from 'react';
 import { anotar, anterior } from '@/lib/rastro';
 
 const TRAZOS = {
+    sol: 'M10 6.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 0 0 0-6.4M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M15.5 4.5l-1.1 1.1M5.6 14.4l-1.1 1.1',
+    luna: 'M16.8 11.6A7 7 0 0 1 8.4 3.2a7 7 0 1 0 8.4 8.4z',
     menu: 'M3.5 5.5h13M3.5 10h13M3.5 14.5h13',
     abrirPanel: 'M3 4h14v12H3zM7.5 4v12M11 8l2 2-2 2',
     ocultarPanel: 'M3 4h14v12H3zM7.5 4v12M13 8l-2 2 2 2',

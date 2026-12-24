@@ -1,23 +1,29 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/geist';
 
+/* Cada color, en claro y en oscuro. Sigue al dispositivo, salvo que la persona elija con el botón (useTema). */
 :root {
     color-scheme: light dark;
-    --bg: #fafafa; --sup: #ffffff; --ink: #171717; --sec: #5f5f5f; --lin: #e6e6e6; --cam: #8a8a8a;
-    --btn: #171717; --btnt: #ffffff; --act: #e8f2fb; --acto: #005a91;
-    --err: #a61b29; --errf: #fbe9ea; --avi: #7a4300; --avif: #fdf1d8;
+    --bg: light-dark(#fafafa, #141414);
+    --sup: light-dark(#ffffff, #181818);
+    --ink: light-dark(#171717, #f2f2f2);
+    --sec: light-dark(#5f5f5f, #a3a3a3);
+    --lin: light-dark(#e6e6e6, #303030);
+    --cam: light-dark(#8a8a8a, #6b6b6b);
+    --btn: light-dark(#171717, #ffffff);
+    --btnt: light-dark(#ffffff, #141414);
+    --act: light-dark(#e8f2fb, #10283b);
+    --acto: light-dark(#005a91, #8fcdf7);
+    --err: light-dark(#a61b29, #ff9aa2);
+    --errf: light-dark(#fbe9ea, #3a1a20);
+    --avi: light-dark(#7a4300, #ffd48a);
+    --avif: light-dark(#fdf1d8, #35290f);
 }
+:root[data-tema='claro'] { color-scheme: light; }
+:root[data-tema='oscuro'] { color-scheme: dark; }
 
 /* La portada es siempre clara: los objetos son fotos sobre fondo claro. */
-:root:has(.solo-claro) { color-scheme: light; }
-
-@media (prefers-color-scheme: dark) {
-    :root:not(:has(.solo-claro)) {
-        --bg: #141414; --sup: #181818; --ink: #f2f2f2; --sec: #a3a3a3; --lin: #303030; --cam: #6b6b6b;
-        --btn: #ffffff; --btnt: #141414; --act: #10283b; --acto: #8fcdf7;
-        --err: #ff9aa2; --errf: #3a1a20; --avi: #ffd48a; --avif: #35290f;
-    }
-}
+:root:has(.solo-claro) { color-scheme: light !important; }
 
 @theme inline {
     --radius-tarjeta: 12px;

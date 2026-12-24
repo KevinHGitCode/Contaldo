@@ -4,6 +4,7 @@ import { flushSync } from 'react-dom';
 import Cuenta from '@/components/Cuenta';
 import { Icono, Logo, Marca } from '@/components/ui';
 import type { Compartido } from '@/lib/tipos';
+import { useTema } from '@/lib/useTema';
 
 const PANEL = { href: '/panel', texto: 'Panel', icono: 'panel' } as const;
 const COMUNES = [
@@ -25,6 +26,7 @@ export default function Marco({ titulo, children }: { titulo: string; children: 
     const { props, url } = usePage<Compartido>();
     const { usuario, aviso } = props;
     const [colapsado, setColapsado] = useState(() => localStorage.getItem(CLAVE) === '1');
+    const tema = useTema();
     const alternador = useRef<HTMLButtonElement>(null);
     const panel = useRef<HTMLDialogElement>(null);
     const cerrarPanel = () => panel.current?.close();
@@ -75,12 +77,19 @@ export default function Marco({ titulo, children }: { titulo: string; children: 
                     cabecera(alternar, alternador)
                 )}
                 <nav aria-label="Módulos" className="flex flex-col gap-1">{opciones(colapsado ? 'iconos' : 'lateral')}</nav>
-                <Cuenta colapsado={colapsado} />
+                <div className="mt-auto flex flex-col gap-2">
+                    <button type="button" onClick={tema.cambiar} className={`flex h-11 items-center rounded-campo font-medium text-suave hover:text-tinta ${colapsado ? 'group relative justify-center' : 'gap-3 px-3'}`}>
+                        <Icono de={tema.icono} />
+                        <span className={colapsado ? PISTA : undefined}>{tema.texto}</span>
+                    </button>
+                    <Cuenta colapsado={colapsado} />
+                </div>
             </aside>
 
             <div className="flex items-center gap-2 border-b border-linea bg-superficie py-1.5 pr-5 pl-2.5 md:hidden">
                 <button type="button" aria-label="Abrir menú" onClick={() => panel.current?.showModal()} className={BOTON}><Icono de="menu" /></button>
                 <span className="mr-auto"><Logo /></span>
+                <button type="button" aria-label={tema.texto} title={tema.texto} onClick={tema.cambiar} className={BOTON}><Icono de={tema.icono} /></button>
                 <Cuenta enCelular />
             </div>
 

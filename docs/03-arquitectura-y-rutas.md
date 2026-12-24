@@ -59,6 +59,6 @@ El recordatorio de WhatsApp (módulo 8) no tiene ruta propia: el mensaje llega c
 - **Letra:** Geist, servida desde la propia aplicación.
 - **Colores:** grises neutros, con azul para enlaces y confirmaciones. Rojo, solo para lo vencido; ámbar, para avisos.
 - **Esquinas:** 12 px en tarjetas, 8 en campos y menú, 6 en etiquetas. Solo los botones de acción son píldoras. Líneas finas y sin sombras.
-- **Modo oscuro:** sigue la preferencia del dispositivo.
+- **Modo claro y oscuro:** sigue la preferencia del dispositivo hasta que la persona elige con el botón; la elección se guarda en ese navegador.
 - **Portátil:** menú a la izquierda, que se colapsa a iconos y recuerda su estado, y tablas. **Celular:** barra abajo, el menú como panel deslizante, y listas.
 - Los bocetos de todas las pantallas están en el lienzo de diseño del proyecto.

@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import { useState } from 'react';
 import { enlace, Mora, Muestra, Valor } from '@/components/Edades';
 import Marco from '@/components/Marco';
 import { Enlace, Icono, Lista, Seccion, Tabla, Titulo } from '@/components/ui';
@@ -15,6 +16,33 @@ type Props = {
 };
 
 const CIFRA = 'text-[22px] leading-tight font-semibold tracking-tight whitespace-nowrap md:text-[28px]';
+
+/** Cartera por edades. Va oculta al lector de pantalla porque la lista de abajo dice lo mismo con texto. */
+function Barra({ edades, porcentaje }: { edades: Props['edades']; porcentaje: (n: number) => string }) {
+    const [vista, setVista] = useState<{ edad: Edad; valor: number; x: number; y: number } | null>(null);
+
+    return (
+        <div aria-hidden onPointerLeave={() => setVista(null)} className="mt-6">
+            <div className="flex h-6 gap-[3px] overflow-hidden rounded-campo md:h-7">
+                {edades.filter((e) => e.valor > 0).map((e) => (
+                    <div
+                        key={e.edad}
+                        onPointerMove={(p) => setVista({ ...e, x: Math.min(Math.max(p.clientX, 100), document.documentElement.clientWidth - 100), y: p.currentTarget.getBoundingClientRect().top - 10 })}
+                        className={`min-w-1 rounded-[3px] transition-opacity motion-reduce:transition-none ${vista && vista.edad !== e.edad ? 'opacity-40' : ''}`}
+                        style={{ flex: `${e.valor} 1 0`, background: EDADES[e.edad].color }}
+                    />
+                ))}
+            </div>
+            {vista && (
+                <div style={{ left: vista.x, top: vista.y }} className="pointer-events-none fixed z-30 min-w-[168px] -translate-x-1/2 -translate-y-full rounded-tarjeta border border-[light-dark(var(--lin),#4a4a4a)] bg-[light-dark(#fff,#262626)] px-4 py-3 shadow-xl">
+                    <p className="flex items-center gap-2 text-sm text-suave"><Muestra edad={vista.edad} />{EDADES[vista.edad].texto}</p>
+                    <p className="mt-0.5 text-xl leading-tight font-semibold tracking-tight whitespace-nowrap">{pesos(vista.valor)}</p>
+                    <p className="text-sm text-suave">{porcentaje(vista.valor)} del total</p>
+                </div>
+            )}
+        </div>
+    );
+}
 
 export default function Panel({ hoy, total, vencido, edades, recaudo, deudores }: Props) {
     const { usuario } = usePage<Compartido>().props;
@@ -44,12 +72,7 @@ export default function Panel({ hoy, total, vencido, edades, recaudo, deudores }
 
                 {total > 0 && (
                     <>
-                        {/* La lista de abajo dice lo mismo con texto. */}
-                        <div aria-hidden className="mt-6 flex h-6 gap-[3px] overflow-hidden rounded-campo md:h-7">
-                            {edades.filter((e) => e.valor > 0).map(({ edad, valor }) => (
-                                <div key={edad} title={`${EDADES[edad].texto}: ${porcentaje(valor)}`} className="min-w-1 rounded-[3px]" style={{ flex: `${valor} 1 0`, background: EDADES[edad].color }} />
-                            ))}
-                        </div>
+                        <Barra edades={edades} porcentaje={porcentaje} />
                         <dl className="mt-4 grid gap-x-4 max-md:divide-y max-md:divide-linea md:grid-cols-4">
                             {edades.map(({ edad, valor }) => (
                                 <div key={edad} className="max-md:flex max-md:min-h-11 max-md:items-center max-md:justify-between">

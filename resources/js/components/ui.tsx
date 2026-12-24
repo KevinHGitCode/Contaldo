@@ -169,7 +169,7 @@ export function Titulo({ children, detalle, volver, acciones }: { children: stri
     return (
         <header>
             {destino && (
-                <Link href={destino.a} className="-mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium text-activo-texto">
+                <Link href={destino.a} className="-mt-2 -ml-[5px] inline-flex min-h-11 items-center gap-1.5 font-medium text-suave hover:text-tinta">
                     <Icono de="atras" size={18} />
                     {destino.texto}
                 </Link>

@@ -44,5 +44,6 @@ export type Rol = keyof typeof ROLES;
 
 export type Compartido = {
     usuario: { nombre: string; correo: string; admin: boolean };
+    demo: boolean;
     aviso: string | null;
 };

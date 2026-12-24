@@ -16,6 +16,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'usuario' => $user ? ['nombre' => $user->name, 'correo' => $user->email, 'admin' => $user->esAdmin()] : null,
+            'demo' => config('app.demo'),
             'aviso' => fn () => $request->session()->get('aviso'),
         ];
     }

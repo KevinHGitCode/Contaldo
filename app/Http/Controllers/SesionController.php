@@ -18,7 +18,7 @@ class SesionController extends Controller
 
     public function create(): Response
     {
-        return Inertia::render('Ingreso', ['demo' => config('app.demo')]);
+        return Inertia::render('Ingreso');
     }
 
     public function store(Request $request): RedirectResponse

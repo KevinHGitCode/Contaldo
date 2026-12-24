@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('Portada', ['demo' => config('app.demo')]));
+Route::get('/', fn () => Inertia::render('Portada'));
 
 Route::middleware('guest')->group(function () {
     Route::get('/ingreso', [SesionController::class, 'create'])->name('login');

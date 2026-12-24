@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\Proteccion;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [HandleInertiaRequests::class]);
+        $middleware->web(prepend: [Proteccion::class], append: [HandleInertiaRequests::class]);
         $middleware->redirectUsersTo('/inicio');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -24,7 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
                 return back()->with('aviso', 'La página estuvo abierta mucho tiempo. Intenta de nuevo.');
             }
 
-            if (in_array($response->getStatusCode(), [403, 404], true) && ! $request->expectsJson()) {
+            // En desarrollo, el 500 conserva el detalle de Laravel.
+            $propias = config('app.debug') ? [400, 403, 404, 429] : [400, 403, 404, 429, 500];
+
+            if (in_array($response->getStatusCode(), $propias, true) && ! $request->expectsJson()) {
                 return Inertia::render('Error', ['codigo' => $response->getStatusCode()])
                     ->toResponse($request)
                     ->setStatusCode($response->getStatusCode());

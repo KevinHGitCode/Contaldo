@@ -22,9 +22,9 @@ class FacturaController extends Controller
 {
     public function index(Request $request): Response
     {
-        $estado = $request->string('estado')->toString();
-        $busca = $request->string('busca')->trim()->toString();
-        $edad = Factura::EDADES[$request->string('edad')->toString()] ?? null;
+        // Quien escribe la dirección a mano puede mandar una lista (?busca[]=x): se ignora.
+        [$estado, $busca, $nombreEdad] = array_map(fn (string $k) => is_string($v = $request->query($k)) ? $v : '', ['estado', 'busca', 'edad']);
+        $edad = Factura::EDADES[$nombreEdad] ?? null;
         $cliente = Cliente::find($request->integer('cliente'), ['id', 'nombre']);
 
         // La subconsulta permite filtrar por el saldo, que no es una columna.
@@ -53,7 +53,7 @@ class FacturaController extends Controller
             ]),
             'estado' => $estado,
             'busca' => $busca,
-            'edad' => $edad ? $request->string('edad')->toString() : null,
+            'edad' => $edad ? $nombreEdad : null,
             'cliente' => $cliente,
         ]);
     }

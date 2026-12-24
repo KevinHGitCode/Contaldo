@@ -31,8 +31,8 @@ return [
     // Accesos de demostración sin contraseña en el ingreso.
     'demo' => (bool) env('DEMO', false),
 
-    // Único destino de los recordatorios (RN-21), con indicativo y sin signos.
-    'whatsapp_prueba' => preg_replace('/\D/', '', (string) env('WHATSAPP_PRUEBA', '')),
+    // Único destino de los recordatorios (RN-21). A un celular colombiano sin indicativo se le agrega el 57.
+    'whatsapp_prueba' => preg_replace(['/\D/', '/^3\d{9}$/'], ['', '57$0'], (string) env('WHATSAPP_PRUEBA', '')),
 
     /*
     |--------------------------------------------------------------------------

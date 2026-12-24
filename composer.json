@@ -5,7 +5,7 @@
     "description": "Facturación a crédito y cartera por edades. Demo de portafolio.",
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "dompdf/dompdf": "^3.1",
         "inertiajs/inertia-laravel": "^3.8",
         "laravel/framework": "^13.0",

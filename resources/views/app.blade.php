@@ -6,7 +6,7 @@
     <meta name="format-detection" content="telephone=no">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <script>try { document.documentElement.dataset.tema = localStorage.getItem('tema') ?? '' } catch {}</script>
+    <script nonce="{{ Vite::cspNonce() }}">try { document.documentElement.dataset.tema = localStorage.getItem('tema') ?? '' } catch {}</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     @viteReactRefresh
     @vite(['resources/css/app.css', 'resources/js/app.tsx'])

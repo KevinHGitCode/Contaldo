@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+:root {
+    color-scheme: light dark;
+    --bg: #fafafa; --sup: #ffffff; --ink: #171717; --sec: #5f5f5f; --lin: #e6e6e6; --cam: #8a8a8a;
+    --btn: #171717; --btnt: #ffffff; --act: #e8f2fb; --acto: #005a91;
+    --err: #a61b29; --errf: #fbe9ea; --avi: #7a4300; --avif: #fdf1d8;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #141414; --sup: #181818; --ink: #f2f2f2; --sec: #a3a3a3; --lin: #303030; --cam: #6b6b6b;
+        --btn: #ffffff; --btnt: #141414; --act: #10283b; --acto: #8fcdf7;
+        --err: #ff9aa2; --errf: #3a1a20; --avi: #ffd48a; --avif: #35290f;
+    }
+}
+
+@theme inline {
+    --radius-tarjeta: 12px;
+    --radius-campo: 8px;
+    --font-sans: 'Geist Variable', system-ui, sans-serif;
+    --color-fondo: var(--bg);
+    --color-superficie: var(--sup);
+    --color-tinta: var(--ink);
+    --color-suave: var(--sec);
+    --color-linea: var(--lin);
+    --color-campo: var(--cam);
+    --color-boton: var(--btn);
+    --color-boton-texto: var(--btnt);
+    --color-activo: var(--act);
+    --color-activo-texto: var(--acto);
+    --color-error: var(--err);
+    --color-error-fondo: var(--errf);
+    --color-alerta: var(--avi);
+    --color-alerta-fondo: var(--avif);
+}
+
+@layer base {
+    body { @apply bg-fondo font-sans text-[15px] text-tinta antialiased; }
+    button:not(:disabled), select { cursor: pointer; }
+    :focus-visible { outline: 2px solid #0098f2; outline-offset: 2px; }
+    /* El icono de la izquierda abre el calendario; el del navegador sobraría. */
+    input[type='date']::-webkit-calendar-picker-indicator { position: absolute; inset: 0 auto 0 0; width: 44px; height: 100%; opacity: 0; cursor: pointer; }
+    /* Al escribir basta un borde más claro: el azul queda para moverse con el teclado. */
+    input:not([type='checkbox']):focus-visible, select:focus-visible, textarea:focus-visible { outline: 1px solid var(--sec); outline-offset: -1px; }
+}
+
+/* Lista del selector con el estilo de la app. Sigue siendo un <select>: teclado y lector de pantalla funcionan igual. */
+@layer components {
+    .selector { appearance: none; }
+
+    /* Donde el navegador no lo permita, se abre su lista de siempre. */
+    @supports (appearance: base-select) {
+        .selector, .selector::picker(select) { appearance: base-select; }
+        .selector { display: flex; align-items: center; }
+        .selector::picker-icon { display: none; }
+        .selector::picker(select) {
+            margin-block: 6px; padding: 6px; max-height: min(384px, 60dvh);
+            border: 1px solid var(--lin); border-radius: 12px;
+            background: var(--sup); color: var(--ink);
+            box-shadow: 0 10px 24px rgb(0 0 0 / .18);
+            scrollbar-width: thin; scrollbar-color: var(--cam) transparent;
+        }
+        .selector option { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 8px; }
+        .selector option:hover, .selector option:focus-visible { background: var(--lin); outline: none; }
+        .selector option:checked { font-weight: 500; }
+        .selector option::checkmark { content: ''; order: 1; margin-left: auto; width: 10px; height: 6px; border: solid var(--acto); border-width: 0 0 2px 2px; rotate: -45deg; }
+        .selector option[value=''] { display: none; }
+    }
+}

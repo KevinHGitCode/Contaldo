@@ -25,6 +25,13 @@ const PERSONAS = [
     { rol: 'cobrador', nombre: 'Andrés', foto: 'andres', titulo: 'Cobrador, en la calle', hace: 'Ve a quién cobrar, registra el abono desde el celular y envía el recordatorio.', entrar: 'Entrar como cobrador' },
 ];
 
+const AUTOR = [
+    ['Portafolio', 'https://kevinhdiaz.com'],
+    ['LinkedIn', 'https://www.linkedin.com/in/kevin-diaz-garcia-846999240/'],
+    ['GitHub', 'https://github.com/KevinHGitCode'],
+    ['Instagram', 'https://www.instagram.com/kevin.hdiaz/'],
+];
+
 const PILDORA = 'inline-flex min-h-12 items-center justify-center rounded-full px-7 font-medium transition-colors';
 const NEGRA = `${PILDORA} bg-boton text-boton-texto hover:bg-[#383838]`;
 const SECCION = 'mx-auto max-w-[1200px] px-5 pt-24 md:px-6 md:pt-32';
@@ -212,7 +219,24 @@ export default function Portada({ demo }: { demo: boolean }) {
             </main>
 
             <footer className="bg-[#171717] text-[15px] text-[#b5b5b5]">
-                <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-3 px-5 py-6 md:px-6">
+                {demo && (
+                    <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-10 gap-y-4 px-5 pt-12 pb-8 md:px-6">
+                        <div>
+                            <p className="text-xl font-semibold tracking-tight text-white">Diseño y desarrollo: Kevin Díaz</p>
+                            <p className="mt-1">¿Quieres un sistema así para tu negocio? Escríbeme.</p>
+                        </div>
+                        <ul className="flex flex-wrap gap-x-7">
+                            {AUTOR.map(([nombre, url]) => (
+                                <li key={nombre}>
+                                    <a href={url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center font-medium text-white decoration-1 underline-offset-4 hover:underline">
+                                        {nombre}<span className="sr-only"> de Kevin Díaz, se abre en otra pestaña</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+                <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-3 border-t border-white/15 px-5 py-6 md:px-6">
                     <span>Contaldo, proyecto de portafolio</span>
                     <span>Empresa, personas y datos ficticios. Documentos sin validez fiscal.</span>
                 </div>

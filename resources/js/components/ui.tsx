@@ -36,6 +36,8 @@ const TRAZOS = {
     correo: 'M2.8 4.8h14.4v10.4H2.8zM3 5.2l7 5.6 7-5.6',
     candado: 'M4.5 9h11v8h-11zM6.8 9V6.3a3.2 3.2 0 0 1 6.4 0V9M10 12.2v1.8',
     buscar: 'M8.8 3.5a5.3 5.3 0 1 0 0 10.6a5.3 5.3 0 0 0 0-10.6M12.7 12.7L17 17',
+    imprimir: 'M6 7V3h8v4M6 14H3.5V7h13v7H14M6 11.5h8V17H6z',
+    descargar: 'M10 3v9.5M6 9l4 4 4-4M4 16.5h12',
     entrar: 'M12 3.5h3.5v13H12M8 6.5l3.5 3.5L8 13.5M11 10H3.5',
 };
 

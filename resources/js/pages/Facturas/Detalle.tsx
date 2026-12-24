@@ -6,7 +6,7 @@ import Emisor from '@/components/Emisor';
 import EstadoFactura from '@/components/EstadoFactura';
 import Marco from '@/components/Marco';
 import Ventana from '@/components/Ventana';
-import { Boton, Cifra, Enlace, Lista, Seccion, Tabla, Titulo } from '@/components/ui';
+import { Boton, Cifra, Enlace, EnlaceExterno, Lista, Seccion, Tabla, Titulo } from '@/components/ui';
 import { dias, fecha, numero, pesos } from '@/lib/formato';
 import type { Abono, Compartido, Empresa, Factura } from '@/lib/tipos';
 
@@ -29,7 +29,7 @@ export default function Detalle({ factura: f }: { factura: Detalle }) {
             <Titulo
                 volver={{ a: '/facturas', texto: 'Facturas' }}
                 detalle={<Link href={`/clientes/${f.cliente.id}`} className="underline decoration-campo underline-offset-4 hover:decoration-tinta">{f.cliente.nombre}</Link>}
-                acciones={!f.anulacion && (<>{usuario.admin && <Boton estilo="secundario" icono="anular" onClick={() => setAnulando(true)}>Anular factura</Boton>}{f.saldo > 0 && <Enlace icono="abonar" href={`/facturas/${f.id}/abonos/crear`}>Registrar abono</Enlace>}</>)}
+                acciones={<>{usuario.admin && !f.anulacion && <Boton estilo="secundario" icono="anular" onClick={() => setAnulando(true)}>Anular factura</Boton>}<EnlaceExterno estilo="secundario" icono="imprimir" href={`/facturas/${f.id}/pdf`}>Imprimir o PDF</EnlaceExterno>{f.saldo > 0 && <Enlace icono="abonar" href={`/facturas/${f.id}/abonos/crear`}>Registrar abono</Enlace>}</>}
             >
                 {f.numero}
             </Titulo>

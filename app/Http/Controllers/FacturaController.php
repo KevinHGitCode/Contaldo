@@ -9,8 +9,10 @@ use App\Models\Cliente;
 use App\Models\Factura;
 use App\Models\FacturaLinea;
 use App\Models\Producto;
+use App\Support\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as Documento;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -93,6 +95,16 @@ class FacturaController extends Controller
                 'abonos' => $factura->abonos->sortByDesc('id')->values()->map(fn (Abono $a) => $a->resumen()),
             ],
         ]);
+    }
+
+    public function pdf(int $factura): Documento
+    {
+        $factura = Factura::query()->conSaldo()->with(['cliente', 'user', 'lineas.producto'])->findOrFail($factura);
+
+        return Pdf::abrir('pdf.factura', [
+            'f' => $factura,
+            'plazo' => (int) $factura->fecha_emision->diffInDays($factura->fecha_vencimiento),
+        ], $factura->numero);
     }
 
     /** Una factura no se borra ni se edita: se anula con motivo, y no se deshace (RN-10, RN-16). */

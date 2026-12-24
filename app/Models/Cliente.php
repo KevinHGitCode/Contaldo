@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Formato;
 use Database\Factories\ClienteFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -71,7 +72,7 @@ class Cliente extends Model
             return null;
         }
 
-        $pesos = fn (int $valor): string => '$ '.number_format($valor, 0, ',', '.');
+        $pesos = Formato::pesos(...);
 
         return implode("\n", [
             "Hola, {$this->nombre}. Le escribimos de ".Empresa::actual()->nombre.'.',

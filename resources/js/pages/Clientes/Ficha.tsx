@@ -23,13 +23,14 @@ export default function Ficha({ cliente: c, recordatorio, facturas, abonos }: Pr
             <Titulo
                 volver={{ a: '/clientes', texto: 'Clientes' }}
                 detalle={[documento(c.documento), c.ciudad, c.telefono, `plazo de ${dias(c.plazo_dias)}`].filter(Boolean).join(' · ')}
-                acciones={(usuario.admin || recordatorio) && (
+                acciones={
                     <>
                         {usuario.admin && <Enlace estilo="secundario" icono="editar" href={`/clientes/${c.id}/editar`}>Editar</Enlace>}
+                        <Enlace estilo="secundario" icono="documento" href={`/clientes/${c.id}/estado-de-cuenta`}>Estado de cuenta</Enlace>
                         {recordatorio && <Boton estilo={usuario.admin ? 'secundario' : 'primario'} icono="mensaje" onClick={() => setRecordando(true)}>Recordar por WhatsApp</Boton>}
                         {usuario.admin && c.activo && <Enlace icono="facturas" href={`/facturas/crear?cliente=${c.id}`}>Facturar</Enlace>}
                     </>
-                )}
+                }
             >
                 {c.nombre}
             </Titulo>

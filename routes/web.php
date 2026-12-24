@@ -4,6 +4,7 @@ use App\Http\Controllers\AbonoController;
 use App\Http\Controllers\CarteraController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\EmpresaController;
+use App\Http\Controllers\EstadoDeCuentaController;
 use App\Http\Controllers\FacturaController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\ProductoController;
@@ -33,9 +34,13 @@ Route::middleware(['auth', 'auth.session', CuentaActiva::class])->group(function
 
     Route::get('/clientes', [ClienteController::class, 'index'])->name('clientes.index');
     Route::get('/clientes/{cliente}', [ClienteController::class, 'show'])->whereNumber('cliente')->name('clientes.show');
+    Route::get('/clientes/{cliente}/estado-de-cuenta', [EstadoDeCuentaController::class, 'show'])->whereNumber('cliente');
+    Route::get('/clientes/{cliente}/estado-de-cuenta/pdf', [EstadoDeCuentaController::class, 'pdf'])->whereNumber('cliente');
+    Route::get('/clientes/{cliente}/estado-de-cuenta/excel', [EstadoDeCuentaController::class, 'excel'])->whereNumber('cliente');
 
     Route::get('/facturas', [FacturaController::class, 'index'])->name('facturas.index');
     Route::get('/facturas/{factura}', [FacturaController::class, 'show'])->whereNumber('factura')->name('facturas.show');
+    Route::get('/facturas/{factura}/pdf', [FacturaController::class, 'pdf'])->whereNumber('factura');
 
     Route::get('/facturas/{factura}/abonos/crear', [AbonoController::class, 'create'])->whereNumber('factura');
     Route::post('/facturas/{factura}/abonos', [AbonoController::class, 'store'])->whereNumber('factura');

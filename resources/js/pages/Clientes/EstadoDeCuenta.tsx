@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import Abonos from '@/components/Abonos';
 import { enlace, Muestra } from '@/components/Edades';
 import Emisor from '@/components/Emisor';
+import Imprimir from '@/components/Imprimir';
 import Marco from '@/components/Marco';
 import { Cifra, EnlaceExterno, Lista, Seccion, Tabla, Titulo } from '@/components/ui';
 import { dias, documento, fecha, pesos } from '@/lib/formato';
@@ -30,7 +31,7 @@ export default function EstadoDeCuenta({ corte, empresa, cliente: c, total, venc
                 acciones={
                     <>
                         <EnlaceExterno estilo="secundario" icono="descargar" href={`${url}/excel`} target="_self">Excel</EnlaceExterno>
-                        <EnlaceExterno icono="imprimir" href={`${url}/pdf`}>Imprimir o PDF</EnlaceExterno>
+                        <Imprimir titulo={`Estado de cuenta de ${c.nombre}`} url={`${url}/pdf`} />
                     </>
                 }
             >

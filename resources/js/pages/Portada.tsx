@@ -1,6 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import '@fontsource/caveat/latin-600.css';
+import Burbuja from '@/components/Burbuja';
 import { Logo } from '@/components/ui';
 import { pesos } from '@/lib/formato';
 import { EDADES, type Compartido, type Edad } from '@/lib/tipos';
@@ -186,7 +187,7 @@ export default function Portada({ demo }: { demo: boolean }) {
                         <p className="mt-5 max-w-[460px] text-lg text-suave">Contaldo arma el recordatorio con cada factura vencida, sus días de mora y el saldo. Lo lees, abres WhatsApp y lo envías tú.</p>
                     </div>
                     <div className="aparece rounded-tarjeta bg-[#e9e2d8] px-5 py-9 md:p-10">
-                        <p className="ml-auto max-w-[440px] rounded-[18px_4px_18px_18px] bg-[#dcf8c6] px-[18px] py-4 text-base whitespace-pre-line shadow-sm">{MENSAJE}</p>
+                        <div className="ml-auto max-w-[448px] text-base drop-shadow-sm"><Burbuja hora="10:24 a. m.">{MENSAJE}</Burbuja></div>
                     </div>
                 </section>
 

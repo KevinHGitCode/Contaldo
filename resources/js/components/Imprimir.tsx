@@ -23,7 +23,7 @@ export default function Imprimir({ titulo, url, estilo }: { titulo: string; url:
             <Boton estilo={estilo} icono="imprimir" onClick={() => setAbierta(true)}>Imprimir</Boton>
             {abierta && (
                 <Ventana titulo={titulo} ancha onCerrar={cerrar}>
-                    {/* Chrome en Android no puede mostrar un PDF dentro de una página. */}
+                    {/* Chrome en Android, por ejemplo, no puede mostrar un PDF dentro de una página. */}
                     {navigator.pdfViewerEnabled ? (
                         <>
                             <iframe ref={hoja} src={`${url}#toolbar=0&navpanes=0&view=FitH`} title={titulo} onLoad={() => setLista(true)} className="h-[calc(100dvh-220px)] w-full rounded-campo border border-linea bg-linea" />
@@ -34,7 +34,7 @@ export default function Imprimir({ titulo, url, estilo }: { titulo: string; url:
                         </>
                     ) : (
                         <>
-                            <p className="text-suave">Este celular abre los documentos con su propio visor. Desde ahí lo puedes imprimir o compartir.</p>
+                            <p className="text-suave">Este navegador no muestra documentos aquí. Ábrelo aparte para imprimirlo o compartirlo.</p>
                             <div className="mt-5 flex flex-wrap justify-end gap-2.5">
                                 <Boton estilo="secundario" icono="cerrar" onClick={cerrar}>Cerrar</Boton>
                                 <EnlaceExterno icono="imprimir" href={url} onClick={cerrar} data-foco>Abrir documento</EnlaceExterno>

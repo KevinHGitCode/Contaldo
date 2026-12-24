@@ -20,7 +20,7 @@ export default function Ingreso({ demo }: { demo: boolean }) {
                     <p className="mt-2 mb-5 text-suave">Elige un rol. No necesitas registrarte.</p>
                     <div className="flex flex-wrap gap-3">
                         {ROLES.map(({ rol, nombre, hace }) => (
-                            <Link key={rol} href="/ingreso/demo" method="post" data={{ rol }} as="button" className="flex flex-1 basis-[200px] items-center justify-between gap-2.5 rounded-tarjeta border border-campo bg-superficie px-[18px] py-[15px] text-left">
+                            <Link key={rol} href="/ingreso/demo" method="post" data={{ rol }} as="button" className="flex flex-1 basis-[200px] items-center justify-between gap-2.5 rounded-tarjeta border border-campo bg-superficie px-[18px] py-[15px] text-left transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                                 <span>
                                     <span className="block font-semibold">{nombre}</span>
                                     <span className="block text-sm text-suave">{hace}</span>

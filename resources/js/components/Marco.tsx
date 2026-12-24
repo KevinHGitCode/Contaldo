@@ -89,7 +89,7 @@ export default function Marco({ titulo, children }: { titulo: string; children: 
                 ref={panel}
                 aria-label="Menú"
                 onClick={(e) => e.target === e.currentTarget && cerrarPanel()}
-                className="h-dvh max-h-none w-[280px] max-w-[85vw] -translate-x-full bg-fondo text-tinta transition-[translate,display,overlay] transition-discrete duration-200 backdrop:bg-[rgb(8_11_18/.55)] open:translate-x-0 motion-reduce:transition-none starting:open:-translate-x-full"
+                className="h-dvh max-h-none w-[280px] max-w-[85vw] -translate-x-full bg-fondo text-tinta transition-[translate,display,overlay] transition-discrete duration-200 backdrop:bg-[rgb(8_11_18/.55)] backdrop:backdrop-blur-[6px] open:translate-x-0 motion-reduce:transition-none starting:open:-translate-x-full"
             >
                 <div className="flex h-full flex-col gap-5 px-4 py-5">
                     {cabecera(cerrarPanel)}

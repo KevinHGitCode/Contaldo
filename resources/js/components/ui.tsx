@@ -172,7 +172,7 @@ export function Titulo({ children, detalle, volver, acciones }: { children: stri
             )}
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="min-w-0">
-                    <h1 className="text-2xl leading-tight font-semibold tracking-tight wrap-anywhere md:text-[26px]">{children}</h1>
+                    <h1 style={{ viewTransitionName: volver && 'registro' }} className="text-2xl leading-tight font-semibold tracking-tight wrap-anywhere md:text-[26px]">{children}</h1>
                     {detalle && <p className="mt-1 text-suave">{detalle}</p>}
                 </div>
                 {acciones && <div className="flex flex-wrap gap-2.5">{acciones}</div>}

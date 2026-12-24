@@ -91,3 +91,10 @@
 
 @keyframes aparece { from { opacity: 0; translate: 0 28px; } }
 @keyframes gira { from { transform: perspective(1400px) rotateX(26deg) scale(.92); } to { transform: perspective(1400px) rotateX(0) scale(1); } }
+
+/* Fundido entre pantallas. */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .2s; }
+::view-transition-old(registro), ::view-transition-new(registro) { height: 100%; width: auto; }
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
